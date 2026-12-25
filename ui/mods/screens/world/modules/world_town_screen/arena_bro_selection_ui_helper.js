@@ -141,6 +141,20 @@ ArenaBroSelectionUIHelper.prototype.addBroEntry = function(_data, _index, _chose
 		_image.removeClass('opacity-none');
 	}, null, 'opacity-none');
 
+	// Same as on a portrait in the roster
+	var status = $('<div class="status-container"/>');
+	left_column.append(status);
+	this.setSkillRow(status, _data.Injuries.slice(0, 3), _data.ID);
+	if (_data.Injuries.length <= 2 && _data.Stats.hitpoints < _data.Stats.hitpointsMax) {
+		var wounded = $('<img/>');
+		wounded.attr('src', Path.GFX + Asset.ICON_DAYS_WOUNDED);
+		status.append(wounded);
+		wounded.bindTooltip({
+			contentType: 'ui-element',
+			elementId: TooltipIdentifier.TacticalCombatResultScreen.StatisticsPanel.DaysWounded
+		});
+	}
+
 	// right column - name + text
 	var right_column = $('<div class="entry-column is-right"/>');
 	entry.append(right_column);
@@ -229,6 +243,14 @@ ArenaBroSelectionUIHelper.prototype.createRowsDIV = function(_definitions, _pare
 		statsRowProgressbarLayout.append(statsRowProgressbarContainer);
 
 		_value.Progressbar = statsRowProgressbarContainer.createProgressbar(true, _value.StyleName);
+	});
+};
+
+ArenaBroSelectionUIHelper.prototype.bindTooltips = function() {
+	[this.mLeftStatsRows, this.mRightStatsRows].forEach(function(_rows) {
+		$.each(_rows, function(_key, _value) {
+			_value.Row.bindTooltip({ contentType: 'ui-element', elementId: _value.TooltipId });
+		});
 	});
 };
 

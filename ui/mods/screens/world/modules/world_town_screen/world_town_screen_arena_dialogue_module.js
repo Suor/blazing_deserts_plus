@@ -355,6 +355,7 @@ WorldTownScreenArenaDialogModule.prototype.loadFromData = function(_data) {
 };
 
 WorldTownScreenArenaDialogModule.prototype.bindTooltips = function() {
+	this.mBroSelectionUIHelper.bindTooltips();
 	// this.mAssets.bindTooltips();
 	// this.mLeaveButton.bindTooltip({ contentType: 'ui-element', elementId: TooltipIdentifier.WorldTownScreen.HireDialogModule.LeaveButton });
 };
